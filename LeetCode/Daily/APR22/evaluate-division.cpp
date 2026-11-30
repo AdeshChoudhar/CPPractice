@@ -18,7 +18,7 @@ public:
             b = equations[i][1];
             c = values[i];
             um[a].push_back({b, c});
-            um[b].push_back({a, (double) (1 / c)});
+            um[b].push_back({a, static_cast<double>(1 / c)});
         }
         for (auto query: queries) {
             us.clear();

@@ -14,10 +14,10 @@ public:
             if (k == 0) {
                 break;
             } else if (k < 25) {
-                ans[i] = (char) ('a' + k);
+                ans[i] = static_cast<char>('a' + k);
                 k = 0;
             } else {
-                ans[i] = (char) ('a' + 25);
+                ans[i] = static_cast<char>('a' + 25);
                 k -= 25;
             }
         }

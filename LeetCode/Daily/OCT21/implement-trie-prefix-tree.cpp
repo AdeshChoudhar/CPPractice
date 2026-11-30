@@ -15,7 +15,7 @@ public:
     void insert(string word) {
         Trie *current = this;
         for (int i = 0; i < word.size(); i++) {
-            int ind = (int) (word[i] - 'a');
+            int ind = static_cast<int>(word[i] - 'a');
             if (!current->children[ind]) {
                 current->children[ind] = new Trie();
             }
@@ -27,7 +27,7 @@ public:
     bool search(string word) {
         Trie *current = this;
         for (int i = 0; i < word.size(); i++) {
-            int ind = (int) (word[i] - 'a');
+            int ind = static_cast<int>(word[i] - 'a');
             if (!current->children[ind]) {
                 return false;
             }
@@ -39,7 +39,7 @@ public:
     bool startsWith(string prefix) {
         Trie *current = this;
         for (int i = 0; i < prefix.size(); i++) {
-            int ind = (int) (prefix[i] - 'a');
+            int ind = static_cast<int>(prefix[i] - 'a');
             if (!current->children[ind]) {
                 return false;
             }

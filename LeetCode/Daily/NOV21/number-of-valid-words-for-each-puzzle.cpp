@@ -9,7 +9,7 @@ public:
         for (auto word: words) {
             int mask = 0;
             for (auto c: word) {
-                mask |= 1 << (int) (c - 'a');
+                mask |= 1 << static_cast<int>(c - 'a');
             }
             mp[mask] += 1;
         }
@@ -18,12 +18,12 @@ public:
         for (auto puzzle: puzzles) {
             int mask = 0;
             for (auto c: puzzle) {
-                mask |= 1 << (int) (c - 'a');
+                mask |= 1 << static_cast<int>(c - 'a');
             }
 
             int cnt = 0;
             int subMask = mask;
-            int firstChar = 1 << (int) (puzzle[0] - 'a');
+            int firstChar = 1 << static_cast<int>(puzzle[0] - 'a');
             while (subMask) {
                 if (((subMask & firstChar) == firstChar) && (mp.find(subMask) != mp.end())) {
                     cnt += mp[subMask];

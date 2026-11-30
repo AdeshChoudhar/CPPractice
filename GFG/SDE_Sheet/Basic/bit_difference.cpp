@@ -7,7 +7,7 @@ public:
         int ans = 0, n = 32;
         for (int i = 0; i < 32; i++)
         {
-            ans += (int)(((a >> i) & 1) ^ ((b >> i) & 1));
+            ans += static_cast<int>(((a >> i) & 1) ^ ((b >> i) & 1));
         }
         return ans;
     }

@@ -42,7 +42,7 @@ public:
   }
 
   int size() {
-    return (int)(this->s1.size() + this->s2.size());
+    return static_cast<int>(this->s1.size() + this->s2.size());
   }
 
   void update() {

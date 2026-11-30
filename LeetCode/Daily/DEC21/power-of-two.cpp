@@ -8,7 +8,7 @@ public:
         if (n <= 0) {
             return false;
         }
-        bool ans = (log2(abs(n)) - (int) (log2(abs(n)))) == 0;
+        bool ans = (log2(abs(n)) - static_cast<int>(log2(abs(n)))) == 0;
         return ans;
     }
 };

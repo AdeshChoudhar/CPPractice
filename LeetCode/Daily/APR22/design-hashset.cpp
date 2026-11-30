@@ -4,7 +4,7 @@
 
 class MyHashSet {
 public:
-    const static int MAX = (int) (1e6 + 1);
+    const static int MAX = static_cast<int>(1e6 + 1);
     bitset <MAX> b;
 
     MyHashSet() {

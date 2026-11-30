@@ -11,7 +11,7 @@ public:
         }
         int ans, n = nums.size();
         for (auto x: um) {
-            if (x.second > (int) floor(n / 2)) {
+            if (x.second > static_cast<int>(floor(n / 2))) {
                 ans = x.first;
                 break;
             }

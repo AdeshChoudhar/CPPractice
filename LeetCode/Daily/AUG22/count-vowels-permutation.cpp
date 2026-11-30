@@ -5,7 +5,7 @@
 class Solution {
 public:
     int countVowelPermutation(int n) {
-        int ans = 0, cnt = 5, mod = (int) (1e9 + 7);
+        int ans = 0, cnt = 5, mod = static_cast<int>(1e9 + 7);
         vector <vector<int>> dp(2, vector<int>(cnt, 0));
         for (int i = 0; i < cnt; i++) {
             dp[0][i] = 1;

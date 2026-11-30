@@ -23,7 +23,7 @@ public:
         averageOfLevelsUtil(root, level);
         for (auto x: mp) {
             vector<long long> v = x.second;
-            ans.push_back(accumulate(v.begin(), v.end(), 0LL) / (double) v.size());
+            ans.push_back(accumulate(v.begin(), v.end(), 0LL) / static_cast<double>(v.size()));
         }
         return ans;
     }

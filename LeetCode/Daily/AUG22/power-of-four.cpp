@@ -10,7 +10,7 @@ public:
             return ans;
         }
         double res = log2(n);
-        ans = (ceil(res) == floor(res)) && ((((int) res) & 1) == 0);
+        ans = (ceil(res) == floor(res)) && (((static_cast<int>(res)) & 1) == 0);
         return ans;
     }
 };

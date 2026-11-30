@@ -28,7 +28,7 @@ public:
         val ^= (1 << (root->val - 1));
         res += pseudoPalindromicPathsUtil(root->left, val);
         res += pseudoPalindromicPathsUtil(root->right, val);
-        res += (int) ((root->left == root->right) && ((val & (val - 1)) == 0));
+        res += static_cast<int>((root->left == root->right) && ((val & (val - 1)) == 0));
         return res;
     }
 };

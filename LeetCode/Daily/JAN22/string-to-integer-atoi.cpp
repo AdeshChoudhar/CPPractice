@@ -30,7 +30,7 @@ public:
             return 0;
         }
         long long res = 0;
-        for (int j = 0, m = min((int) digits.length(), 18); j < m; j++) {
+        for (int j = 0, m = min(static_cast<int>(digits.length()), 18); j < m; j++) {
             res *= 10;
             res += (digits[j] - '0');
         }

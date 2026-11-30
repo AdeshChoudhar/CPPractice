@@ -4,7 +4,7 @@
 
 class Solution {
 public:
-    int mod = (int) (1e9 + 7);
+    int mod = static_cast<int>(1e9 + 7);
     vector <vector<vector < int>>>
     dp;
 

@@ -5,7 +5,7 @@ int countLeaves(Node *root)
     {
         return ans;
     }
-    ans += (int)((root->left == nullptr) && (root->right == nullptr));
+    ans += static_cast<int>((root->left == nullptr) && (root->right == nullptr));
     ans += countLeaves(root->left);
     ans += countLeaves(root->right);
     return ans;

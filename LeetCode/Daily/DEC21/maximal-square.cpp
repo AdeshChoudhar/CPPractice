@@ -9,14 +9,14 @@ public:
         for (int r = row - 1; r >= 0; r--) {
             for (int c = col - 1; c >= 0; c--) {
                 if ((r == (row - 1)) || (c == (col - 1))) {
-                    side = max(side, (int) (matrix[r][c] -= '0'));
+                    side = max(side, static_cast<int>(matrix[r][c] -= '0'));
                 } else {
                     if (matrix[r][c] == '1') {
                         matrix[r][c] = 1 + min({matrix[r + 1][c], matrix[r][c + 1], matrix[r + 1][c + 1]});
                     } else {
                         matrix[r][c] = 0;
                     }
-                    side = max(side, (int) (matrix[r][c]));
+                    side = max(side, static_cast<int>(matrix[r][c]));
                 }
             }
         }

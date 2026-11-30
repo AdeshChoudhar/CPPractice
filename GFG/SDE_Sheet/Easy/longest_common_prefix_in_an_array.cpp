@@ -18,7 +18,7 @@ public:
         {
             for (int j = 0, n = arr[i].length(); j < n; j++)
             {
-                dp[j] += (int)(arr[i][j] == str[j]);
+                dp[j] += static_cast<int>(arr[i][j] == str[j]);
             }
         }
         for (int i = 0; i < mxm; i++)

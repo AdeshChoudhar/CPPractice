@@ -44,7 +44,7 @@ public:
         }
 
         if (leftHeight == rightHeight) {
-            return (int) pow(2, leftHeight) - 1;
+            return static_cast<int>(pow(2, leftHeight)) - 1;
         }
         return 1 + countNodes(root->left) + countNodes(root->right);
     }

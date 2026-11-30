@@ -5,7 +5,7 @@
 class Solution {
 public:
     int numFactoredBinaryTrees(vector<int> &arr) {
-        int ans = 0, mod = (int) (1e9 + 7);
+        int ans = 0, mod = static_cast<int>(1e9 + 7);
         sort(arr.begin(), arr.end());
         unordered_map<int, long long> um;
         for (int i = 0, n = arr.size(); i < n; i++) {

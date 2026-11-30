@@ -12,15 +12,15 @@ public:
         }
         vector<int> v(26, 0), zero(26, 0);
         for (int i = 0; i < m; i++) {
-            v[(int) (s1[i] - 'a')] += 1;
-            v[(int) (s2[i] - 'a')] -= 1;
+            v[static_cast<int>(s1[i] - 'a')] += 1;
+            v[static_cast<int>(s2[i] - 'a')] -= 1;
         }
         if (v == zero) {
             return true;
         }
         for (int i = m; i < n; i++) {
-            v[(int) (s2[i - m] - 'a')] += 1;
-            v[(int) (s2[i] - 'a')] -= 1;
+            v[static_cast<int>(s2[i - m] - 'a')] += 1;
+            v[static_cast<int>(s2[i] - 'a')] -= 1;
             if (v == zero) {
                 ans = true;
                 break;

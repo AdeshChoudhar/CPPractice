@@ -6,7 +6,7 @@ class Solution {
 public:
     int nthMagicalNumber(int n, int a, int b) {
         int ans = 0;
-        long long mod = (int) (1e9 + 7);
+        long long mod = static_cast<int>(1e9 + 7);
         long long lcm = (a * b) / __gcd(a, b);
         long long tmp = (lcm / a) + (lcm / b) - 1;
         long long k = (n - 1) / tmp;

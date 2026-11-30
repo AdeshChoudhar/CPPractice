@@ -8,7 +8,7 @@ int getSum(int x, int y, int z) {
   int ans;
 
   long long res = 0LL;
-  const int MOD = (int)(1e9 + 7);
+  const int MOD = static_cast<int>(1e9 + 7);
 
   vector<vector<vector<long long>>> dpSum(
       x + 1, vector<vector<long long>>(y + 1, vector<long long>(z + 1, 0)));

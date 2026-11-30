@@ -22,7 +22,7 @@ private:
   vector<stack<T>> stk;
 
 public:
-  SetOfStacks(int cap) : cap((size_t)cap) {}
+  SetOfStacks(int cap) : cap(static_cast<size_t>(cap)) {}
 
   void push(T data) {
     if (this->stk.empty() || (this->stk.back().size() == this->cap)) {
@@ -61,7 +61,7 @@ public:
   }
 
   void popAt(int idx) {
-    if (((idx > 0) && (idx >= (int)this->stk.size())) ||
+    if (((idx > 0) && (idx >= static_cast<int>(this->stk.size()))) ||
         this->stk[idx].empty()) {
       return;
     }

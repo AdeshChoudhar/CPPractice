@@ -18,7 +18,7 @@ public:
             return dp[sum];
         }
         if (sum >= target) {
-            return (int) (sum == target);
+            return static_cast<int>(sum == target);
         }
         int res = 0;
         for (int i = 0, n = nums.size(); i < n; i++) {

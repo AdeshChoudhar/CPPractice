@@ -13,7 +13,7 @@ public:
             }
             for (int j = 0; j < i; j++) {
                 if ((v[i] & v[j]) == 0) {
-                    ans = max(ans, (int) (words[i].length() * words[j].length()));
+                    ans = max(ans, static_cast<int>(words[i].length() * words[j].length()));
                 }
             }
         }

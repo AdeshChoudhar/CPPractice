@@ -5,7 +5,7 @@ public:
     long long countWays(int n)
     {
         long long ans;
-        int mod = (int)(1e9 + 7);
+        int mod = static_cast<int>(1e9 + 7);
         vector<long long> dp = {1, 2, 4};
         if (n <= 3)
         {

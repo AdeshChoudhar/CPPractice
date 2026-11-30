@@ -19,7 +19,7 @@ public:
             return ans;
         }
         bool sign = ((dividend > 0) == (divisor > 0));
-        long a = abs((long) dividend), b = abs((long) divisor), t, p;
+        long a = abs(static_cast<long>(dividend)), b = abs(static_cast<long>(divisor)), t, p;
         while (a >= b) {
             t = b;
             p = 1;

@@ -5,7 +5,7 @@
 class Solution {
 public:
     int maxPerformance(int n, vector<int> &speed, vector<int> &efficiency, int k) {
-        int ans, mod = (int) (1e9 + 7);
+        int ans, mod = static_cast<int>(1e9 + 7);
         vector <pair<int, int>> v(n);
         for (int i = 0; i < n; i++) {
             v[i] = make_pair(efficiency[i], speed[i]);

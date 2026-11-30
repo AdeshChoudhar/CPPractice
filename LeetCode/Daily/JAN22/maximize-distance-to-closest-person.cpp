@@ -12,7 +12,7 @@ public:
                 last = i;
             }
         }
-        ans = max(ans, (int) seats.size() - last - 1);
+        ans = max(ans, static_cast<int>(seats.size()) - last - 1);
         return ans;
     }
 };

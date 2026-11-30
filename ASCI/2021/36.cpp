@@ -30,7 +30,7 @@ double solve(vector<int>& a, vector<int>& b) {
       if ((n & 1) != 0) {
         ans = max(l1, l2);
       } else {
-        ans = (max(l1, l2) + min(r1, r2)) / (double)2;
+        ans = (max(l1, l2) + min(r1, r2)) / static_cast<double>(2);
       }
       return ans;
     } else if (l1 > r2) {
@@ -51,7 +51,7 @@ int main() {
   printVector(a, "  a = ");
   printVector(b, "  b = ");
 
-  int ans = solve(a, b);
+  double ans = solve(a, b);
 
   cout << "OUTPUT(s):" << endl;
   cout << "  ans = " << ans << endl;

@@ -19,7 +19,7 @@ public:
         int i;
         WordDictionary *currentNode = this;
         for (char w: word) {
-            i = (int) (w - 'a');
+            i = static_cast<int>(w - 'a');
             if (currentNode->children[i] == nullptr) {
                 currentNode->children[i] = new WordDictionary();
             }

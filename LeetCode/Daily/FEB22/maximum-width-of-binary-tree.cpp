@@ -29,10 +29,10 @@ public:
                 maxi = max(maxi, width);
                 mini = min(mini, width);
                 if (tmp->left) {
-                    q.push(make_pair(tmp->left, (long long) 2 * width + 1));
+                    q.push(make_pair(tmp->left, static_cast<long long>(2 * width + 1)));
                 }
                 if (tmp->right) {
-                    q.push(make_pair(tmp->right, (long long) 2 * width + 2));
+                    q.push(make_pair(tmp->right, static_cast<long long>(2 * width + 2)));
                 }
             }
             ans = max(ans, maxi - mini + 1);

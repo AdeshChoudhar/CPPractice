@@ -5,7 +5,7 @@
 class Solution {
 public:
     int numTilings(int n) {
-        int mod = (int) (1e9 + 7);
+        int mod = static_cast<int>(1e9 + 7);
         vector<long long> dp(1001, 0);
         dp[1] = 1;
         dp[2] = 2;

@@ -13,7 +13,7 @@ double solve(vector<int>& arr) {
   if ((n & 1) != 0) {
     ans = arr[n / 2];
   } else {
-    ans = (arr[(n / 2) - 1] + arr[n / 2]) / (double)2;
+    ans = (arr[(n / 2) - 1] + arr[n / 2]) / static_cast<double>(2);
   }
 
   return ans;

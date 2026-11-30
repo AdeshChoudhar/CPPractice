@@ -25,7 +25,7 @@ public:
         current = head;
         while (current) {
             if (current->val == 1) {
-                ans += (int) pow(2, length - 1 - i);
+                ans += static_cast<int>(pow(2, length - 1 - i));
             }
             current = current->next;
             i += 1;

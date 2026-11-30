@@ -26,7 +26,7 @@ public:
             return res;
         }
         vis[i][j] = true;
-        res += (int) (grid[i][j] == 1) +
+        res += static_cast<int>(grid[i][j] == 1) +
                maxAreaOfIslandUtil(grid, i, j - 1) +
                maxAreaOfIslandUtil(grid, i - 1, j) +
                maxAreaOfIslandUtil(grid, i, j + 1) +

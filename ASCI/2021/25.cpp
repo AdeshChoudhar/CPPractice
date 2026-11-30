@@ -16,7 +16,7 @@ int solve(vector<int>& arr, int k) {
 
   int cnt = n / k;
   for (auto x : um) {
-    ans += (int)(x.second > cnt);
+    ans += static_cast<int>(x.second > cnt);
   }
 
   return ans;

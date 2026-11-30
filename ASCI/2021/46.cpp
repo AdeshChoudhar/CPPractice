@@ -23,7 +23,7 @@ int solve(vector<vector<int>>& mat) {
   }
 
   for (auto x : mp) {
-    ans += (int)(x.second == m);
+    ans += static_cast<int>(x.second == m);
   }
 
   return ans;
