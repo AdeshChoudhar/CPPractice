@@ -5,65 +5,65 @@
 #include "../../utils/utils.h"
 
 class SegmentTree {
-private:
-  vector<int> seg;
+  private:
+    vector<int> seg;
 
-public:
-  SegmentTree(int n) {
-    seg.resize(4 * n + 1);
-  }
-
-  void build(int idx, vector<int>& arr, int low, int hih) {
-    if (low == hih) {
-      seg[idx] = arr[low];
-      return;
+  public:
+    SegmentTree(int n) {
+      seg.resize(4 * n + 1);
     }
 
-    int mid = low + (hih - low) / 2;
+    void build(int idx, vector<int>& arr, int low, int hih) {
+      if (low == hih) {
+        seg[idx] = arr[low];
+        return;
+      }
 
-    build(2 * idx + 1, arr, low, mid);
-    build(2 * idx + 2, arr, mid + 1, hih);
+      int mid = low + (hih - low) / 2;
 
-    seg[idx] = seg[2 * idx + 1] + seg[2 * idx + 2];
-  }
+      build(2 * idx + 1, arr, low, mid);
+      build(2 * idx + 2, arr, mid + 1, hih);
 
-  int query(int idx, int low, int hih, int l, int r) {
-    int res = 0;
+      seg[idx] = seg[2 * idx + 1] + seg[2 * idx + 2];
+    }
 
-    if ((l <= low) && (hih <= r)) {
-      res = seg[idx];
+    int query(int idx, int low, int hih, int l, int r) {
+      int res = 0;
+
+      if ((l <= low) && (hih <= r)) {
+        res = seg[idx];
+        return res;
+      }
+
+      if ((l > hih) || (low > r)) {
+        return res;
+      }
+
+      int mid = low + (hih - low) / 2;
+      int left = query(2 * idx + 1, low, mid, l, r);
+      int right = query(2 * idx + 2, mid + 1, hih, l, r);
+
+      res = left + right;
+
       return res;
     }
 
-    if ((l > hih) || (low > r)) {
-      return res;
+    void update(int idx, int low, int hih, int cur, int val) {
+      if (low == hih) {
+        seg[idx] += val;
+        return;
+      }
+
+      int mid = low + (hih - low) / 2;
+
+      if (cur <= mid) {
+        update(2 * idx + 1, low, mid, cur, val);
+      } else {
+        update(2 * idx + 2, mid + 1, hih, cur, val);
+      }
+
+      seg[idx] = seg[2 * idx + 1] + seg[2 * idx + 2];
     }
-
-    int mid = low + (hih - low) / 2;
-    int left = query(2 * idx + 1, low, mid, l, r);
-    int right = query(2 * idx + 2, mid + 1, hih, l, r);
-
-    res = left + right;
-
-    return res;
-  }
-
-  void update(int idx, int low, int hih, int cur, int val) {
-    if (low == hih) {
-      seg[idx] += val;
-      return;
-    }
-
-    int mid = low + (hih - low) / 2;
-
-    if (cur <= mid) {
-      update(2 * idx + 1, low, mid, cur, val);
-    } else {
-      update(2 * idx + 2, mid + 1, hih, cur, val);
-    }
-
-    seg[idx] = seg[2 * idx + 1] + seg[2 * idx + 2];
-  }
 };
 
 int solve(vector<int>& arr) {

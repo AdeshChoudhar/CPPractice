@@ -8,72 +8,72 @@
 
 template <typename T>
 class MinStack {
-public:
-  LinkedList<T> ll;
-  LinkedList<T> mn;
+  public:
+    LinkedList<T> ll;
+    LinkedList<T> mn;
 
-  MinStack() {}
+    MinStack() {}
 
-  void push(T data) {
-    Node<T>* node = new Node(data);
+    void push(T data) {
+      Node<T>* node = new Node(data);
 
-    node->next = this->ll.head;
-    this->ll.head = node;
+      node->next = this->ll.head;
+      this->ll.head = node;
 
-    if ((this->mn.head == nullptr) || (this->mn.head->data >= data)) {
-      Node<T>* mnode = new Node(data);
-      mnode->next = this->mn.head;
-      this->mn.head = mnode;
-    }
-  }
-
-  void pop() {
-    if (this->ll.head == nullptr) {
-      return;
+      if ((this->mn.head == nullptr) || (this->mn.head->data >= data)) {
+        Node<T>* mnode = new Node(data);
+        mnode->next = this->mn.head;
+        this->mn.head = mnode;
+      }
     }
 
-    if (this->ll.head->data == this->mn.head->data) {
-      Node<int>* mnode = this->mn.head;
-      this->mn.head = this->mn.head->next;
-      mnode->next = nullptr;
-      delete mnode;
+    void pop() {
+      if (this->ll.head == nullptr) {
+        return;
+      }
+
+      if (this->ll.head->data == this->mn.head->data) {
+        Node<int>* mnode = this->mn.head;
+        this->mn.head = this->mn.head->next;
+        mnode->next = nullptr;
+        delete mnode;
+      }
+
+      Node<int>* node = this->ll.head;
+      this->ll.head = this->ll.head->next;
+      node->next = nullptr;
+      delete node;
     }
 
-    Node<int>* node = this->ll.head;
-    this->ll.head = this->ll.head->next;
-    node->next = nullptr;
-    delete node;
-  }
+    optional<T> top() {
+      T res;
 
-  optional<T> top() {
-    T res;
+      if (this->ll.head == nullptr) {
+        return nullopt;
+      }
 
-    if (this->ll.head == nullptr) {
-      return nullopt;
+      res = this->ll.head->data;
+
+      return res;
     }
 
-    res = this->ll.head->data;
+    optional<T> getMin() {
+      T res;
 
-    return res;
-  }
+      if (this->mn.head == nullptr) {
+        return nullopt;
+      }
 
-  optional<T> getMin() {
-    T res;
+      res = this->mn.head->data;
 
-    if (this->mn.head == nullptr) {
-      return nullopt;
+      return res;
     }
 
-    res = this->mn.head->data;
-
-    return res;
-  }
-
-  ~MinStack() {
-    while (this->ll.head != nullptr) {
-      pop();
+    ~MinStack() {
+      while (this->ll.head != nullptr) {
+        pop();
+      }
     }
-  }
 };
 
 int main() {

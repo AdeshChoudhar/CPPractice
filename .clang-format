@@ -6,54 +6,24 @@ LineEnding: LF
 InsertNewlineAtEOF: true
 
 # 2. BRACES & INDENTATION
-BreakBeforeBraces: Attach
-IndentWidth: 2
 TabWidth: 2
-UseTab: Never
-AccessModifierOffset: -2
-AlignAfterOpenBracket: true
-ContinuationIndentWidth: 4
+IndentAccessModifiers: true
 ConstructorInitializerIndentWidth: 2
 
 # 3. SPACING & WHITESPACE
 SpaceBeforeParens: ControlStatementsExceptControlMacros
-SpacesInParens: Never
 SpacesBeforeTrailingComments: 2
 
 # 4. BLANK LINES & SEPARATORS
 SeparateDefinitionBlocks: Always
 KeepEmptyLines:
   AtStartOfBlock: false
-MaxEmptyLinesToKeep: 1
 
 # 5. COLUMNS & LINE BREAKS
-ColumnLimit: 80
 AlignArrayOfStructures: Right
-BreakBeforeBinaryOperators: None
-BreakBeforeTernaryOperators: true
-BreakStringLiterals: true
 BreakTemplateDeclarations: Yes
 
 # 6. ALIGNMENT
-AlignConsecutiveAssignments:
-  Enabled: false
-  PadOperators: false
-AlignConsecutiveDeclarations:
-  Enabled: false
-  AlignFunctionDeclarations: false
 PointerAlignment: Left
-
-# 7. SHORT STATEMENT RULES
 AllowShortFunctionsOnASingleLine:
-  Empty: true
   Inline: false
-  Other: false
-AllowShortLoopsOnASingleLine: false
-AllowShortIfStatementsOnASingleLine: Never
-AllowShortBlocksOnASingleLine: Always
-
-# 8. INCLUDES & COMMENTS
-SortIncludes:
-  Enabled: true
-FixNamespaceComments: false
-ReflowComments: Always

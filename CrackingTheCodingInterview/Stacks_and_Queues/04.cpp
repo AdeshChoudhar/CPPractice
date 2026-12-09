@@ -6,51 +6,51 @@
 
 template <typename T>
 class MyQueue {
-private:
-  stack<T> s1;
-  stack<T> s2;
+  private:
+    stack<T> s1;
+    stack<T> s2;
 
-public:
-  MyQueue() {}
+  public:
+    MyQueue() {}
 
-  void push(T data) {
-    this->s1.push(data);
-  }
-
-  void pop() {
-    if (this->s2.empty()) {
-      update();
+    void push(T data) {
+      this->s1.push(data);
     }
 
-    this->s2.pop();
-  }
+    void pop() {
+      if (this->s2.empty()) {
+        update();
+      }
 
-  optional<T> front() {
-    T res;
-
-    if (this->s2.empty()) {
-      update();
+      this->s2.pop();
     }
 
-    if (this->s2.empty()) {
-      return nullopt;
+    optional<T> front() {
+      T res;
+
+      if (this->s2.empty()) {
+        update();
+      }
+
+      if (this->s2.empty()) {
+        return nullopt;
+      }
+
+      res = this->s2.top();
+
+      return res;
     }
 
-    res = this->s2.top();
-
-    return res;
-  }
-
-  int size() {
-    return static_cast<int>(this->s1.size() + this->s2.size());
-  }
-
-  void update() {
-    while (!this->s1.empty()) {
-      this->s2.push(this->s1.top());
-      this->s1.pop();
+    int size() {
+      return static_cast<int>(this->s1.size() + this->s2.size());
     }
-  }
+
+    void update() {
+      while (!this->s1.empty()) {
+        this->s2.push(this->s1.top());
+        this->s1.pop();
+      }
+    }
 };
 
 int main() {

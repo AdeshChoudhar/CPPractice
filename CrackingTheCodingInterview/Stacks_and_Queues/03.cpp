@@ -17,61 +17,61 @@
 
 template <typename T>
 class SetOfStacks {
-private:
-  size_t cap;
-  vector<stack<T>> stk;
+  private:
+    size_t cap;
+    vector<stack<T>> stk;
 
-public:
-  SetOfStacks(int cap) : cap(static_cast<size_t>(cap)) {}
+  public:
+    SetOfStacks(int cap) : cap(static_cast<size_t>(cap)) {}
 
-  void push(T data) {
-    if (this->stk.empty() || (this->stk.back().size() == this->cap)) {
-      this->stk.push_back(stack<T>());
+    void push(T data) {
+      if (this->stk.empty() || (this->stk.back().size() == this->cap)) {
+        this->stk.push_back(stack<T>());
+      }
+
+      this->stk.back().push(data);
     }
 
-    this->stk.back().push(data);
-  }
+    void pop() {
+      if (this->stk.empty()) {
+        return;
+      }
 
-  void pop() {
-    if (this->stk.empty()) {
-      return;
+      while (!this->stk.empty() && this->stk.back().empty()) {
+        this->stk.pop_back();
+      }
+
+      this->stk.back().pop();
+
+      while (!this->stk.empty() && this->stk.back().empty()) {
+        this->stk.pop_back();
+      }
     }
 
-    while (!this->stk.empty() && this->stk.back().empty()) {
-      this->stk.pop_back();
+    optional<T> top() {
+      T res;
+
+      if (this->stk.empty()) {
+        return nullopt;
+      }
+
+      res = this->stk.back().top();
+
+      return res;
     }
 
-    this->stk.back().pop();
+    void popAt(int idx) {
+      if (((idx > 0) && (idx >= static_cast<int>(this->stk.size()))) ||
+          this->stk[idx].empty()) {
+        return;
+      }
 
-    while (!this->stk.empty() && this->stk.back().empty()) {
-      this->stk.pop_back();
+      this->stk[idx].pop();
+
+      while (!this->stk.empty() && this->stk.back().empty()) {
+        this->stk.pop_back();
+      }
     }
-  }
-
-  optional<T> top() {
-    T res;
-
-    if (this->stk.empty()) {
-      return nullopt;
-    }
-
-    res = this->stk.back().top();
-
-    return res;
-  }
-
-  void popAt(int idx) {
-    if (((idx > 0) && (idx >= static_cast<int>(this->stk.size()))) ||
-        this->stk[idx].empty()) {
-      return;
-    }
-
-    this->stk[idx].pop();
-
-    while (!this->stk.empty() && this->stk.back().empty()) {
-      this->stk.pop_back();
-    }
-  }
 };
 
 int main() {
