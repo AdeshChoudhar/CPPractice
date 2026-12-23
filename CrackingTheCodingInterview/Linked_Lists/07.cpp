@@ -8,11 +8,12 @@
 
 #include "../../utils/utils.h"
 
-Node<int>* solve(Node<int>* head1, Node<int>* head2) {
-  Node<int>* ans = nullptr;
+LinkedListNode<int>* solve(LinkedListNode<int>* head1,
+                           LinkedListNode<int>* head2) {
+  LinkedListNode<int>* ans = nullptr;
 
-  Node<int>* curr1 = head1;
-  Node<int>* curr2 = head2;
+  LinkedListNode<int>* curr1 = head1;
+  LinkedListNode<int>* curr2 = head2;
 
   int len1 = 0, len2 = 0;
 
@@ -63,10 +64,13 @@ int main() {
   printLinkedList(ll1, "  list1 = ");
   printLinkedList(ll2, "  list2 = ");
 
-  Node<int>* ans = solve(ll1.head, ll2.head);
+  LinkedListNode<int>* ans = solve(ll1.head, ll2.head);
 
   cout << "OUTPUT(s):" << endl;
   cout << "  ans = " << ans->data << endl;
+
+  ll1.head->next->next->next->next = nullptr;
+  ll2.head->next->next->next = nullptr;
 
   return 0;
 }

@@ -7,12 +7,12 @@
 
 #include "../../utils/utils.h"
 
-void solve(Node<int>* head) {
-  Node<int>* curr1 = head;
+void solve(LinkedListNode<int>* head) {
+  LinkedListNode<int>* curr1 = head;
 
   while (curr1 != nullptr) {
-    Node<int>* curr2 = curr1->next;
-    Node<int>* prev = curr1;
+    LinkedListNode<int>* curr2 = curr1->next;
+    LinkedListNode<int>* prev = curr1;
 
     while (curr2 != nullptr) {
       if (curr2->data == curr1->data) {

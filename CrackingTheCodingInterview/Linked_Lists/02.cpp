@@ -5,12 +5,12 @@
 
 #include "../../utils/utils.h"
 
-Node<int>* solve(Node<int>* head, int k) {
-  Node<int>* ans = nullptr;
+LinkedListNode<int>* solve(LinkedListNode<int>* head, int k) {
+  LinkedListNode<int>* ans = nullptr;
 
   int cnt = 0;
 
-  Node<int>* curr = head;
+  LinkedListNode<int>* curr = head;
 
   while (curr != nullptr) {
     cnt += 1;
@@ -39,7 +39,7 @@ int main() {
   printLinkedList(ll, "  ll = ");
   cout << "  k = " << k << endl;
 
-  Node<int>* ans = solve(ll.head, k);
+  LinkedListNode<int>* ans = solve(ll.head, k);
 
   cout << "OUTPUT(s):" << endl;
   cout << "  ans = " << (ans ? to_string(ans->data) : "null") << endl;

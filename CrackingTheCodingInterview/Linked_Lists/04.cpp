@@ -9,12 +9,12 @@
 
 #include "../../utils/utils.h"
 
-void solve(Node<int>* head, int x) {
-  Node<int>* curr = head;
-  Node<int>* headl = new Node<int>(0);
-  Node<int>* headh = new Node<int>(0);
-  Node<int>* currl = headl;
-  Node<int>* currh = headh;
+void solve(LinkedListNode<int>* head, int x) {
+  LinkedListNode<int>* curr = head;
+  LinkedListNode<int>* headl = new LinkedListNode<int>(0);
+  LinkedListNode<int>* headh = new LinkedListNode<int>(0);
+  LinkedListNode<int>* currl = headl;
+  LinkedListNode<int>* currh = headh;
 
   while (curr != nullptr) {
     if (curr->data < x) {
@@ -24,6 +24,7 @@ void solve(Node<int>* head, int x) {
       currh->next = curr;
       currh = currh->next;
     }
+
     curr = curr->next;
   }
 

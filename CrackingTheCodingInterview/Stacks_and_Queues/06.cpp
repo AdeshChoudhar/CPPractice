@@ -7,7 +7,7 @@
 //          specific animal they would like. Create the data structures to
 //          maintain this system and implement operations such as enqueue,
 //          dequeueAny, dequeueDog, and dequeueCat. You may use the built-in
-//          Linked List data structure
+//          LinkedList data structure
 //
 
 #include "../../utils/utils.h"
@@ -20,8 +20,8 @@ class AnimalShelterQueue {
     LinkedList<int> cats;
     LinkedList<int> dogs;
 
-    Node<int>* catsTail;
-    Node<int>* dogsTail;
+    LinkedListNode<int>* catsTail;
+    LinkedListNode<int>* dogsTail;
 
   public:
     AnimalShelterQueue() : time(0), catsTail(nullptr), dogsTail(nullptr) {}
@@ -30,7 +30,7 @@ class AnimalShelterQueue {
       string res = "Unknown. Registration not done.";
 
       if (animal == "cat") {
-        Node<int>* cnode = new Node(this->time);
+        LinkedListNode<int>* cnode = new LinkedListNode(this->time);
         if (this->cats.head == nullptr) {
           this->cats.head = cnode;
           this->catsTail = cnode;
@@ -39,7 +39,7 @@ class AnimalShelterQueue {
           this->catsTail = cnode;
         }
       } else if (animal == "dog") {
-        Node<int>* dnode = new Node(this->time);
+        LinkedListNode<int>* dnode = new LinkedListNode(this->time);
         if (this->dogs.head == nullptr) {
           this->dogs.head = dnode;
           this->dogsTail = dnode;
@@ -89,7 +89,7 @@ class AnimalShelterQueue {
 
       res = "Cat#" + to_string(this->cats.head->data) + " is adopted.";
 
-      Node<int>* cnode = this->cats.head;
+      LinkedListNode<int>* cnode = this->cats.head;
       this->cats.head = this->cats.head->next;
       cnode->next = nullptr;
       delete cnode;
@@ -110,7 +110,7 @@ class AnimalShelterQueue {
 
       res = "Dog#" + to_string(this->dogs.head->data) + " is adopted.";
 
-      Node<int>* dnode = this->dogs.head;
+      LinkedListNode<int>* dnode = this->dogs.head;
       this->dogs.head = this->dogs.head->next;
       dnode->next = nullptr;
       delete dnode;
@@ -124,30 +124,28 @@ class AnimalShelterQueue {
 };
 
 int main() {
-  AnimalShelterQueue asq;
-
   vector<vector<string>> ops = {
+      {"enqueue", "cat"},
+      {"enqueue", "cat"},
       {"dequeueAny"},
-      {"dequeueCat"},
+      {"enqueue", "dog"},
+      {"enqueue", "dog"},
       {"dequeueDog"},
-      {"enqueue", "cat"},
-      {"enqueue", "cat"},
-      {"dequeueAny"},
-      {"enqueue", "dog"},
-      {"enqueue", "dog"},
       {"dequeueAny"},
       {"enqueue", "cat"},
       {"enqueue", "dog"},
       {"dequeueAny"},
       {"dequeueCat"},
+      {"dequeueCat"},
       {"dequeueDog"},
       {"dequeueDog"},
       {"dequeueAny"},
-      {"enqueue", "bird"},
   };
 
   cout << "INPUT(s):" << endl;
   printMatrix(ops, "ops = ");
+
+  AnimalShelterQueue asq;
 
   vector<string> ans;
 

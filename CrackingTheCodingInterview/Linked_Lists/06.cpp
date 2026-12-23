@@ -4,15 +4,15 @@
 
 #include "../../utils/utils.h"
 
-bool solve(Node<int>* head) {
+bool solve(LinkedListNode<int>* head) {
   bool ans = true;
 
   if ((head == nullptr) || (head->next == nullptr)) {
     return ans;
   }
 
-  Node<int>* slow = head;
-  Node<int>* fast = head;
+  LinkedListNode<int>* slow = head;
+  LinkedListNode<int>* fast = head;
 
   deque<int> deq;
   deque<int> qed;

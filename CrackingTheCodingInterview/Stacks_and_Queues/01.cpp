@@ -24,7 +24,7 @@ class kStacks {
 
   public:
     kStacks(int n, int k) : kth(k), cap(n) {
-      // initialize data structures for k stacks
+      // setup data structures for k stacks
       this->arr.resize(this->kth);
       for (int i = 0; i < this->kth; i++) {
         this->arr[i] = new kNode(-1);
@@ -73,6 +73,7 @@ class kStacks {
     }
 
     ~kStacks() {
+      // cleanup data structures for k stacks
       for (int i = 0; i < this->kth; i++) {
         kNode* curr = this->arr[i];
         while (curr != nullptr) {
@@ -87,9 +88,6 @@ class kStacks {
 int main() {
   int n = 9;
   int k = 3;
-
-  kStacks stk(n, k);
-
   vector<vector<int>> queries = {
       {1, 2, 0},
       {1, 5, 0},
@@ -104,6 +102,8 @@ int main() {
   cout << "  n = " << n << endl;
   cout << "  k = " << k << endl;
   printMatrix(queries, "  queries = ");
+
+  kStacks stk(n, k);
 
   vector<int> ans;
 

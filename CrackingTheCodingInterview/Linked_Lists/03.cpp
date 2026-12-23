@@ -6,13 +6,13 @@
 
 #include "../../utils/utils.h"
 
-void solve(LinkedList<char>& ll, Node<char>* node) {
+void solve(LinkedList<char>& ll, LinkedListNode<char>* node) {
   if ((ll.head == nullptr) || (node == nullptr)) {
     return;
   }
 
-  Node<char>* curr = ll.head;
-  Node<char>* prev = nullptr;
+  LinkedListNode<char>* curr = ll.head;
+  LinkedListNode<char>* prev = nullptr;
 
   while (curr->data != node->data) {
     prev = curr;

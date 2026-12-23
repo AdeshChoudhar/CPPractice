@@ -53,7 +53,7 @@ void printLinkedList(LinkedList<T>& ll, string str = "") {
     cout << str;
   }
 
-  Node<T>* curr = ll.head;
+  LinkedListNode<T>* curr = ll.head;
 
   while (curr != nullptr) {
     cout << "|" << curr->data << "|->";

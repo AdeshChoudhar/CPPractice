@@ -75,8 +75,6 @@ class SetOfStacks {
 };
 
 int main() {
-  SetOfStacks<int> stk(2);
-
   vector<vector<string>> ops = {
       {"push", "1"},
       {"push", "2"},
@@ -102,6 +100,8 @@ int main() {
 
   cout << "INPUT(s):" << endl;
   printMatrix(ops, "  ops = ");
+
+  SetOfStacks<int> stk(2);
 
   vector<string> ans;
 

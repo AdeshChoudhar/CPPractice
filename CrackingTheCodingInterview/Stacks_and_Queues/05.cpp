@@ -90,10 +90,11 @@ class MyStack {
 
 int main() {
   vector<int> vec = {41, 3, 32, 2, 11};
-  MyStack<int> stk(vec);
 
   cout << "INPUT(s):" << endl;
   printVector(vec, "vec = ");
+
+  MyStack<int> stk(vec);
 
   vector<int> ans;
 

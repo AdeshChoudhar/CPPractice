@@ -54,8 +54,6 @@ class MyQueue {
 };
 
 int main() {
-  MyQueue<int> que;
-
   vector<vector<int>> queries = {
       {1, 5},
       {1, 3},
@@ -68,6 +66,8 @@ int main() {
 
   cout << "INPUT(s):" << endl;
   printMatrix(queries, "  queries = ");
+
+  MyQueue<int> que;
 
   vector<int> ans;
 

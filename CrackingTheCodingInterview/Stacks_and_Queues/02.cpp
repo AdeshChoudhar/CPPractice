@@ -15,13 +15,13 @@ class MinStack {
     MinStack() {}
 
     void push(T data) {
-      Node<T>* node = new Node(data);
+      LinkedListNode<T>* node = new LinkedListNode(data);
 
       node->next = this->ll.head;
       this->ll.head = node;
 
       if ((this->mn.head == nullptr) || (this->mn.head->data >= data)) {
-        Node<T>* mnode = new Node(data);
+        LinkedListNode<T>* mnode = new LinkedListNode(data);
         mnode->next = this->mn.head;
         this->mn.head = mnode;
       }
@@ -33,13 +33,13 @@ class MinStack {
       }
 
       if (this->ll.head->data == this->mn.head->data) {
-        Node<int>* mnode = this->mn.head;
+        LinkedListNode<int>* mnode = this->mn.head;
         this->mn.head = this->mn.head->next;
         mnode->next = nullptr;
         delete mnode;
       }
 
-      Node<int>* node = this->ll.head;
+      LinkedListNode<int>* node = this->ll.head;
       this->ll.head = this->ll.head->next;
       node->next = nullptr;
       delete node;
@@ -77,8 +77,6 @@ class MinStack {
 };
 
 int main() {
-  MinStack<int> stk;
-
   vector<vector<string>> ops = {
       {"push", "-2"},
       {"push", "0"},
@@ -91,6 +89,8 @@ int main() {
 
   cout << "INPUT(s):" << endl;
   printMatrix(ops, "  ops = ");
+
+  MinStack<int> stk;
 
   vector<string> ans;
 

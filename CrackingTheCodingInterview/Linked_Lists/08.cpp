@@ -9,11 +9,11 @@
 
 #include "../../utils/utils.h"
 
-Node<char>* solve(Node<char>* head) {
-  Node<char>* ans = nullptr;
+LinkedListNode<char>* solve(LinkedListNode<char>* head) {
+  LinkedListNode<char>* ans = nullptr;
 
-  Node<char>* slow = head;
-  Node<char>* fast = head;
+  LinkedListNode<char>* slow = head;
+  LinkedListNode<char>* fast = head;
 
   while ((fast != nullptr) && (fast->next != nullptr)) {
     slow = slow->next;
@@ -43,10 +43,12 @@ int main() {
 
   ll.head->next->next->next->next->next = ll.head->next->next;
 
-  Node<char>* ans = solve(ll.head);
+  LinkedListNode<char>* ans = solve(ll.head);
 
   cout << "OUTPUT(s):" << endl;
   cout << "  ans = " << ans->data << endl;
+
+  ll.head->next->next->next->next->next = nullptr;
 
   return 0;
 }

@@ -11,14 +11,14 @@
 
 #include "../../utils/utils.h"
 
-LinkedList<int> solve(Node<int>* head1, Node<int>* head2) {
+LinkedList<int> solve(LinkedListNode<int>* head1, LinkedListNode<int>* head2) {
   LinkedList<int> ans;
 
   vector<int> v1;
   vector<int> v2;
 
-  Node<int>* curr1 = head1;
-  Node<int>* curr2 = head2;
+  LinkedListNode<int>* curr1 = head1;
+  LinkedListNode<int>* curr2 = head2;
 
   while (curr1 != nullptr) {
     v1.push_back(curr1->data);
