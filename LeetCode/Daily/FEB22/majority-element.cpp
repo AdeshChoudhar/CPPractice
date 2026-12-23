@@ -10,7 +10,7 @@ public:
             um[num] += 1;
         }
         int ans, n = nums.size();
-        for (auto x: um) {
+        for (const auto& x: um) {
             if (x.second > static_cast<int>(floor(n / 2))) {
                 ans = x.first;
                 break;

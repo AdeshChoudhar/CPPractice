@@ -11,7 +11,7 @@ public:
         }
 
         vector <pair<char, int>> v;
-        for (auto i = mp.begin(); i != mp.end(); i++) {
+        for (const auto& i = mp.begin(); i != mp.end(); i++) {
             v.push_back(make_pair(i->first, i->second));
         }
 

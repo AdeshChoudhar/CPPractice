@@ -9,7 +9,7 @@ public:
 
     KthLargest(int k, vector<int> &nums) {
         len = k;
-        for (auto num: nums) {
+        for (const auto& num: nums) {
             pq.push(num);
             if (pq.size() > k) {
                 pq.pop();

@@ -9,11 +9,11 @@ vector<int> solve(vector<int>& a, vector<int>& b) {
 
   unordered_map<int, int> um;
 
-  for (auto x : a) {
+  for (const auto& x : a) {
     um[x] += 1;
   }
 
-  for (auto x : b) {
+  for (const auto& x : b) {
     if (um[x] > 0) {
       ans.push_back(x);
       um[x] -= 1;

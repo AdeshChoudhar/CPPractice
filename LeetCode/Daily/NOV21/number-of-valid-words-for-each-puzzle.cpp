@@ -6,18 +6,18 @@ class Solution {
 public:
     vector<int> findNumOfValidWords(vector <string> &words, vector <string> &puzzles) {
         unordered_map<int, int> mp;
-        for (auto word: words) {
+        for (const auto& word: words) {
             int mask = 0;
-            for (auto c: word) {
+            for (const auto& c: word) {
                 mask |= 1 << static_cast<int>(c - 'a');
             }
             mp[mask] += 1;
         }
 
         vector<int> ans;
-        for (auto puzzle: puzzles) {
+        for (const auto& puzzle: puzzles) {
             int mask = 0;
-            for (auto c: puzzle) {
+            for (const auto& c: puzzle) {
                 mask |= 1 << static_cast<int>(c - 'a');
             }
 

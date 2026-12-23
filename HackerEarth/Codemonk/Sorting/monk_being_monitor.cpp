@@ -34,7 +34,7 @@ void solve() {
     mp[h] += 1;
   }
   set<int> s;
-  for (auto x : mp) {
+  for (const auto& x : mp) {
     s.insert(x.second);
   }
   vector<int> v(s.begin(), s.end());

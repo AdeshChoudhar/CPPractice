@@ -22,9 +22,9 @@ public:
         vector <vector<int>> ans;
         int row = 0, col = 0;
         verticalTraversalUtil(root, row, col);
-        for (auto x: mp) {
+        for (const auto& x: mp) {
             vector<int> v;
-            for (auto y: x.second) {
+            for (const auto& y: x.second) {
                 v.insert(v.end(), y.second.begin(), y.second.end());
             }
             ans.push_back(v);

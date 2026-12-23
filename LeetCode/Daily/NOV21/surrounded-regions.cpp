@@ -49,7 +49,7 @@ public:
                                               {-1, 0},
                                               {0,  1},
                                               {0,  -1}};
-        for (auto xy: directions) {
+        for (const auto& xy: directions) {
             int r = row + xy.first;
             int c = col + xy.second;
             if (r >= 0 && r <= (m - 1) && c >= 0 && c <= (n - 1) && board[r][c] == 'O') {

@@ -22,7 +22,7 @@ public:
         mp.clear();
         int level = 0;
         levelOrderUtil(root, level);
-        for (auto x: mp) {
+        for (const auto& x: mp) {
             ans.push_back(x.second);
         }
         return ans;

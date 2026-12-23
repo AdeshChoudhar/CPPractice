@@ -33,7 +33,7 @@ public:
         }
         if (um.find(node) == um.end()) {
             um[node] = new Node(node->val);
-            for (auto neighbor: node->neighbors) {
+            for (const auto& neighbor: node->neighbors) {
                 um[node]->neighbors.push_back(cloneGraph(neighbor));
             }
         }

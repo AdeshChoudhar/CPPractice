@@ -10,7 +10,7 @@ public:
         string ans = s, tmp;
         ds.resize(s.size(), -1);
         vector <vector<int>> m(s.size());
-        for (auto p: pairs) {
+        for (const auto& p: pairs) {
             int i = findParent(p[0]), j = findParent(p[1]);
             if (i != j) {
                 ds[j] = i;
@@ -19,9 +19,9 @@ public:
         for (int i = 0; i < s.size(); i++) {
             m[findParent(i)].push_back(i);
         }
-        for (auto x: m) {
+        for (const auto& x: m) {
             tmp = "";
-            for (auto y: x) {
+            for (const auto& y: x) {
                 tmp.push_back(s[y]);
             }
             sort(tmp.begin(), tmp.end());

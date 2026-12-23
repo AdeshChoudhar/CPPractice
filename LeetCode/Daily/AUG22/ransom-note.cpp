@@ -13,7 +13,7 @@ public:
         for (char x: ransomNote) {
             um[x] -= 1;
         }
-        for (auto x: um) {
+        for (const auto& x: um) {
             if (x.second < 0) {
                 ans = false;
                 break;

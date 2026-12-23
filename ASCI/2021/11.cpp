@@ -8,11 +8,11 @@ int solve(vector<int>& arr, int k) {
   int ans;
 
   unordered_map<int, int> um;
-  for (auto x : arr) {
+  for (const auto& x : arr) {
     um[x] += 1;
   }
 
-  for (auto x : um) {
+  for (const auto& x : um) {
     if ((x.second % k) != 0) {
       ans = x.first;
       break;

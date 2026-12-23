@@ -20,7 +20,7 @@ public:
             um[a].push_back({b, c});
             um[b].push_back({a, static_cast<double>(1 / c)});
         }
-        for (auto query: queries) {
+        for (const auto& query: queries) {
             us.clear();
             ans.push_back(calcEquationUtil(query[0], query[1]));
         }
@@ -35,7 +35,7 @@ public:
         if (src == dst) {
             return 1;
         }
-        for (auto x: um[src]) {
+        for (const auto& x: um[src]) {
             if (us.count(x.first) == 0) {
                 us.insert(x.first);
                 res = calcEquationUtil(x.first, dst);

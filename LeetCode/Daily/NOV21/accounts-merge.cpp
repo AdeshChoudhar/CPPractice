@@ -18,12 +18,12 @@ public:
                 }
             }
         }
-        for (auto x: msi) {
+        for (const auto& x: msi) {
             miv[ds_find(ds, x.second)].push_back(x.first);
         }
         vector <string> email;
         vector <vector<string>> ans;
-        for (auto x: miv) {
+        for (const auto& x: miv) {
             email = x.second;
             sort(email.begin(), email.end());
             email.insert(email.begin(), accounts[x.first][0]);

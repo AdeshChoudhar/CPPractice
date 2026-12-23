@@ -9,7 +9,7 @@ string solve(string& s) {
 
   unordered_map<char, int> um;
 
-  for (auto x : s) {
+  for (const auto& x : s) {
     if (um[x] == 0) {
       ans.push_back(x);
     }

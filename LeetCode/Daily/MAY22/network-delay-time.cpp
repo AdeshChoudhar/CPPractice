@@ -7,7 +7,7 @@ public:
     int networkDelayTime(vector <vector<int>> &times, int n, int k) {
         int ans, u, m;
         map<pair<int, int>, int> graph;
-        for (auto time: times) {
+        for (const auto& time: times) {
             graph[make_pair(time[0] - 1, time[1] - 1)] = time[2];
         }
         vector<int> dis(n, INT_MAX);

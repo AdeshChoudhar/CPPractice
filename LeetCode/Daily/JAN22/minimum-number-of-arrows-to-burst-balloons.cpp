@@ -9,7 +9,7 @@ public:
             return a[0] < b[0];
         });
         int ans = 1, end = INT_MAX;
-        for (auto point: points) {
+        for (const auto& point: points) {
             if (point[0] > end) {
                 ans += 1;
                 end = point[1];

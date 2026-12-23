@@ -7,7 +7,7 @@
 vector<int> solve(vector<int>& arr) {
   vector<int> ans = {INT_MAX, INT_MIN};
 
-  for (auto x : arr) {
+  for (const auto& x : arr) {
     ans[0] = min(ans[0], x);
     ans[1] = max(ans[1], x);
   }

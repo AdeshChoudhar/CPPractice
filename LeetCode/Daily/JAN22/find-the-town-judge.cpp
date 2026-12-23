@@ -6,7 +6,7 @@ class Solution {
 public:
     int findJudge(int n, vector <vector<int>> &trust) {
         vector<int> v(n + 1, 0);
-        for (auto x: trust) {
+        for (const auto& x: trust) {
             v[x[0]] -= 1;
             v[x[1]] += 1;
         }

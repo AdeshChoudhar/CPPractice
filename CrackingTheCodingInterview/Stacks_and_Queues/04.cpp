@@ -71,7 +71,7 @@ int main() {
 
   vector<int> ans;
 
-  for (auto query : queries) {
+  for (const auto& query : queries) {
     if (query[0] == 1) {
       que.push(query[1]);
     } else if (query[0] == 2) {

@@ -32,7 +32,7 @@ class LinkedList {
 
       LinkedListNode<T>* curr = nullptr;
 
-      for (auto x : vec) {
+      for (const auto& x : vec) {
         if (curr == nullptr) {
           this->head = new LinkedListNode<T>(x);
           curr = this->head;
@@ -56,8 +56,7 @@ class LinkedList {
     LinkedList& operator=(LinkedList&& ll) noexcept {
       if (this != &ll) {
         clear();
-        head = ll.head;
-        ll.head = nullptr;
+        head = exchange(ll.head, nullptr);
       }
       return *this;
     }

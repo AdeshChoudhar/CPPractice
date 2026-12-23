@@ -14,7 +14,7 @@ public:
         id = 1;
         ids.resize(n, 0);
         lls.resize(n, 0);
-        for (auto connection: connections) {
+        for (const auto& connection: connections) {
             graph[connection[0]].push_back(connection[1]);
             graph[connection[1]].push_back(connection[0]);
         }
@@ -26,7 +26,7 @@ public:
         ids[current] = id;
         lls[current] = id;
         id += 1;
-        for (auto x: graph[current]) {
+        for (const auto& x: graph[current]) {
             if (ids[x] == 0) {
                 criticalConnectionsUtil(x, current);
                 lls[current] = min(lls[current], lls[x]);

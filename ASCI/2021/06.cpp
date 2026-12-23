@@ -9,15 +9,15 @@ vector<int> solve(vector<int>& a, vector<int>& b) {
 
   unordered_set<int> us;
 
-  for (auto x : a) {
+  for (const auto& x : a) {
     us.insert(x);
   }
 
-  for (auto x : b) {
+  for (const auto& x : b) {
     us.insert(x);
   }
 
-  for (auto x : us) {
+  for (const auto& x : us) {
     ans.push_back(x);
   }
 

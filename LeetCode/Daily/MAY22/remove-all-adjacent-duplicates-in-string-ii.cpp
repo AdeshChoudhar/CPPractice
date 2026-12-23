@@ -7,7 +7,7 @@ public:
     string removeDuplicates(string s, int k) {
         string ans = "";
         stack <pair<char, int>> st;
-        for (auto x: s) {
+        for (const auto& x: s) {
             if (!st.empty() && st.top().first == x) {
                 st.top().second += 1;
             } else {

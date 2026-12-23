@@ -20,7 +20,7 @@ class MyStack {
         return;
       }
 
-      for (auto ele : vec) {
+      for (const auto& ele : vec) {
         this->stk.push(ele);
       }
 

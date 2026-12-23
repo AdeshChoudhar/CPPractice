@@ -21,7 +21,7 @@ public:
         vector<double> ans;
         int level = 0;
         averageOfLevelsUtil(root, level);
-        for (auto x: mp) {
+        for (const auto& x: mp) {
             vector<long long> v = x.second;
             ans.push_back(accumulate(v.begin(), v.end(), 0LL) / static_cast<double>(v.size()));
         }

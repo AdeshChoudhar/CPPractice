@@ -8,7 +8,7 @@ public:
         vector<int> ans;
         vector<int> inDegree(numCourses, 0);
         vector <vector<int>> graph(numCourses, vector<int>());
-        for (auto x: prerequisites) {
+        for (const auto& x: prerequisites) {
             graph[x[1]].push_back(x[0]);
             inDegree[x[0]] += 1;
         }
@@ -22,7 +22,7 @@ public:
             int src = q.front();
             q.pop();
             ans.push_back(src);
-            for (auto dest: graph[src]) {
+            for (const auto& dest: graph[src]) {
                 inDegree[dest] -= 1;
                 if (inDegree[dest] == 0) {
                     q.push(dest);

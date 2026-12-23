@@ -28,7 +28,7 @@ void solve() {
   map<string, int> um;
   for (int i = 0; i < N; i++) {
     um[v[i]] += 1;
-    for (auto it = um.begin(); it->first != v[i]; it++) {
+    for (const auto& it = um.begin(); it->first != v[i]; it++) {
       ans[i] += it->second;
     }
   }

@@ -51,7 +51,7 @@ This file centralizes all formatting conventions agreed upon during the formatti
 ## Anti-Patterns (ignore / never match)
 - C-style casts `(int)`, `(double)`, `(bool)` — convert to `static_cast<int>(expr)` etc.
 - Same-line braces without `(` `)` wrapping, e.g., `(i >= 0) && (j < n)` preferred.
-- `for (auto x : arr)` preferred range-for syntax.
+- `for (const auto& x : arr)` preferred range-for syntax.
 
 ---
 

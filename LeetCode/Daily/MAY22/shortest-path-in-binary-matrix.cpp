@@ -28,7 +28,7 @@ public:
                 ans = grid[x][y];
                 break;
             }
-            for (auto d: dir) {
+            for (const auto& d: dir) {
                 X = x + d.first;
                 Y = y + d.second;
                 if ((X >= 0) && (X < n) && (Y >= 0) && (Y < n) && (grid[X][Y] == 0)) {

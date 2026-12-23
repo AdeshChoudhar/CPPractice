@@ -30,7 +30,7 @@ public:
         }
         bfs(graph, parent, n, start);
         shortestPaths(paths, path, parent, end);
-        for (auto u: paths) {
+        for (const auto& u: paths) {
             vector <string> path;
             for (int i = 0, m = u.size(); i < m - 1; i++) {
                 path.push_back(wordList[u[i]]);
@@ -77,7 +77,7 @@ public:
             paths.push_back(path);
             return;
         }
-        for (auto u: parent[node]) {
+        for (const auto& u: parent[node]) {
             path.push_back(u);
             shortestPaths(paths, path, parent, u);
             path.pop_back();

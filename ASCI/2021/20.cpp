@@ -7,7 +7,7 @@
 void solve(vector<int>& arr) {
   vector<int> pos, neg;
 
-  for (auto x : arr) {
+  for (const auto& x : arr) {
     if (x >= 0) {
       pos.push_back(x);
     } else {

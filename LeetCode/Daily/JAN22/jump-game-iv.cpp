@@ -24,7 +24,7 @@ public:
                 vector<int> &next = graph[arr[front]];
                 next.push_back(front - 1);
                 next.push_back(front + 1);
-                for (auto j: next) {
+                for (const auto& j: next) {
                     if (j >= 0 && j <= arr.size() && !visited[j]) {
                         visited[j] = true;
                         q.push(j);

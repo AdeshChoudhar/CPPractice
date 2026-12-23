@@ -7,7 +7,7 @@ public:
     bool isRobotBounded(string instructions) {
         pair<int, int> xy = {0, 0};
         pair<int, int> d = {0, 1};
-        for (auto instruction: instructions) {
+        for (const auto& instruction: instructions) {
             if (instruction == 'G') {
                 xy = {xy.first + d.first, xy.second + d.second};
             } else if (instruction == 'L') {

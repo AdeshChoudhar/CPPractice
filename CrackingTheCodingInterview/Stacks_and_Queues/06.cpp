@@ -149,7 +149,7 @@ int main() {
 
   vector<string> ans;
 
-  for (auto op : ops) {
+  for (const auto& op : ops) {
     if (op[0] == "enqueue") {
       ans.push_back(asq.enqueue(op[1]));
     } else if (op[0] == "dequeueAny") {
@@ -162,7 +162,7 @@ int main() {
   }
 
   cout << "OUTPUT(s):" << endl;
-  for (auto res : ans) {
+  for (const auto& res : ans) {
     cout << res << endl;
   }
 

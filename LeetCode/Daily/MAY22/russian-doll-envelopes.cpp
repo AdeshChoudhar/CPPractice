@@ -10,7 +10,7 @@ public:
             return (a[0] == b[0]) ? (b[1] < a[1]) : (a[0] < b[0]);
         });
         vector<int> dp;
-        for (auto envelope: envelopes) {
+        for (const auto& envelope: envelopes) {
             h = envelope[1];
             l = lower_bound(dp.begin(), dp.end(), h) - dp.begin();
             if (l == dp.size()) {

@@ -7,7 +7,7 @@ public:
     int scoreOfParentheses(string s) {
         int ans = 0, depth = 0;
         char prev = '(';
-        for (auto x: s) {
+        for (const auto& x: s) {
             if (x == '(') {
                 depth += 1;
             } else {

@@ -11,7 +11,7 @@ public:
             return ans;
         }
         vector <unordered_set<int>> adj(n);
-        for (auto e: edges) {
+        for (const auto& e: edges) {
             adj[e[0]].insert(e[1]);
             adj[e[1]].insert(e[0]);
         }
@@ -23,8 +23,8 @@ public:
         }
         while (true) {
             vector<int> next_leaves;
-            for (auto leaf: leaves) {
-                for (auto neighbor: adj[leaf]) {
+            for (const auto& leaf: leaves) {
+                for (const auto& neighbor: adj[leaf]) {
                     adj[neighbor].erase(leaf);
                     if (adj[neighbor].size() == 1) {
                         next_leaves.push_back(neighbor);

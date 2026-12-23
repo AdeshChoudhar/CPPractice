@@ -72,7 +72,7 @@ int solve(vector<int>& arr) {
   int n = arr.size(), mxm = *max_element(arr.begin(), arr.end()) + 1;
 
   vector<int> fre(mxm, 0);
-  for (auto x : arr) {
+  for (const auto& x : arr) {
     fre[x] += 1;
   }
 

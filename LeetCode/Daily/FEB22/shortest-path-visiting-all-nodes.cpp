@@ -36,7 +36,7 @@ public:
                 ans = current.cost - 1;
                 break;
             }
-            for (auto x: graph[current.node]) {
+            for (const auto& x: graph[current.node]) {
                 int t = current.mask;
                 t |= (1 << x);
                 Tuple tuple(x, t, current.cost + 1);

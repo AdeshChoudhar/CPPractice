@@ -94,7 +94,7 @@ int main() {
 
   vector<string> ans;
 
-  for (auto op : ops) {
+  for (const auto& op : ops) {
     if (op[0] == "push") {
       stk.push(stoi(op[1]));
       ans.push_back("null");

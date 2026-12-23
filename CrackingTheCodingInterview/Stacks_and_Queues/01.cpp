@@ -107,7 +107,7 @@ int main() {
 
   vector<int> ans;
 
-  for (auto query : queries) {
+  for (const auto& query : queries) {
     if (query[0] == 1) {
       stk.push(query[1], query[2]);
     } else {

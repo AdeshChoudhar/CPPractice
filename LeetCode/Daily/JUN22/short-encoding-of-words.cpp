@@ -15,7 +15,7 @@ public:
         int ans = 0;
         root = new TrieNode();
         vector <pair<TrieNode *, int>> leaves;
-        for (auto word: unordered_set<string>(words.begin(), words.end())) {
+        for (const auto& word: unordered_set<string>(words.begin(), words.end())) {
             TrieNode *current = root;
             reverse(word.begin(), word.end());
             for (char c: word) {
@@ -26,7 +26,7 @@ public:
             }
             leaves.push_back(make_pair(current, word.length() + 1));
         }
-        for (auto leaf: leaves) {
+        for (const auto& leaf: leaves) {
             if (leaf.first->children.empty()) {
                 ans += leaf.second;
             }

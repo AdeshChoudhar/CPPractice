@@ -11,11 +11,11 @@ public:
             mp[x] += 1;
         }
         vector<int> v;
-        for (auto x: mp) {
+        for (const auto& x: mp) {
             v.push_back(x.second);
         }
         sort(v.begin(), v.end(), greater<int>());
-        for (auto x: v) {
+        for (const auto& x: v) {
             ans += 1;
             sum += x;
             if (sum >= (n / 2)) {

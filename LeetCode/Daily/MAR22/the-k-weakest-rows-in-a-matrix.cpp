@@ -9,14 +9,14 @@ public:
         set <pair<int, int>> s;
         for (int i = 0, n = mat.size(), tmp; i < n; i++) {
             tmp = 0;
-            for (auto x: mat[i]) {
+            for (const auto& x: mat[i]) {
                 if (x == 1) {
                     tmp += 1;
                 }
             }
             s.insert(make_pair(tmp, i));
         }
-        for (auto it = s.begin(); k > 0; it++, k--) {
+        for (const auto& it = s.begin(); k > 0; it++, k--) {
             ans.push_back(it->second);
         }
         return ans;

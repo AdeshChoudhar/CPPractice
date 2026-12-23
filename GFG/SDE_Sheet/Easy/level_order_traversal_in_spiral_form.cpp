@@ -27,18 +27,18 @@ vector<int> findSpiral(Node *root)
             }
         }
     }
-    for (auto x : mp)
+    for (const auto& x : mp)
     {
         if (x.first & 1)
         {
-            for (auto it = x.second.begin(); it != x.second.end(); it++)
+            for (const auto& it = x.second.begin(); it != x.second.end(); it++)
             {
                 ans.push_back(*it);
             }
         }
         else
         {
-            for (auto it = x.second.rbegin(); it != x.second.rend(); it++)
+            for (const auto& it = x.second.rbegin(); it != x.second.rend(); it++)
             {
                 ans.push_back(*it);
             }

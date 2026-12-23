@@ -22,7 +22,7 @@ public:
             s[st.top()] = '*';
             st.pop();
         }
-        for (auto x: s) {
+        for (const auto& x: s) {
             if (x != '*') {
                 ans.push_back(x);
             }

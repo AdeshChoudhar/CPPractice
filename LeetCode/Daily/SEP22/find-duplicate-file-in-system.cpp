@@ -22,7 +22,7 @@ public:
                 }
             }
         }
-        for (auto x: um) {
+        for (const auto& x: um) {
             if (x.second.size() > 1) {
                 ans.push_back(x.second);
             }

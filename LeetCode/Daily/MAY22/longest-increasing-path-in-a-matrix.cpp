@@ -30,7 +30,7 @@ public:
             return dp[i][j];
         }
         dp[i][j] = 1;
-        for (auto d: dir) {
+        for (const auto& d: dir) {
             x = i + d.first;
             y = j + d.second;
             if (x >= 0 && x < m && y >= 0 && y < n && matrix[x][y] > matrix[i][j]) {

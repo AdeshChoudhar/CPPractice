@@ -13,7 +13,7 @@ public:
 
         for (int i = 0; i < number.size(); i++) {
             bool flag = false;
-            for (auto digit: digits) {
+            for (const auto& digit: digits) {
                 if (digit[0] < number[i]) {
                     ans += pow(digits.size(), number.size() - i - 1);
                 } else if (digit[0] == number[i]) {

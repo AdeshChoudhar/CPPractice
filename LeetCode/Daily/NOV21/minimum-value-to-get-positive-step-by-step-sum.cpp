@@ -6,7 +6,7 @@ class Solution {
 public:
     int minStartValue(vector<int> &nums) {
         int pre = 0, ans = INT_MAX;
-        for (auto num: nums) {
+        for (const auto& num: nums) {
             pre += num;
             ans = min(ans, pre);
         }

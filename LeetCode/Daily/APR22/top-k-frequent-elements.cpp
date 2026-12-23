@@ -11,10 +11,10 @@ public:
             um[num] += 1;
         }
         multimap<int, int> mm;
-        for (auto x: um) {
+        for (const auto& x: um) {
             mm.insert(make_pair(x.second, x.first));
         }
-        for (auto it = mm.rbegin(); it != mm.rend() && k; it++, k--) {
+        for (const auto& it = mm.rbegin(); it != mm.rend() && k; it++, k--) {
             ans.push_back(it->second);
         }
         return ans;

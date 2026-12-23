@@ -30,7 +30,7 @@ class Solution {
 public:
     int largestComponentSize(vector<int> &nums) {
         DisjointSet ds(*max_element(nums.begin(), nums.end()) + 1);
-        for (auto x: nums) {
+        for (const auto& x: nums) {
             for (int i = 2; i <= sqrt(x); i++) {
                 if (x % i == 0) {
                     ds.ds_union(x, i);
@@ -41,7 +41,7 @@ public:
 
         int ans = 1, tmp;
         unordered_map<int, int> mp;
-        for (auto x: nums) {
+        for (const auto& x: nums) {
             tmp = ds.ds_find(x);
             mp[tmp] += 1;
             ans = max(ans, mp[tmp]);

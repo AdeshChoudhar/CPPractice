@@ -15,7 +15,7 @@ public:
         for (char digit: digits) {
             tmp.clear();
             for (char x: v[digit - '0']) {
-                for (auto y: ans) {
+                for (const auto& y: ans) {
                     tmp.push_back(y + x);
                 }
             }

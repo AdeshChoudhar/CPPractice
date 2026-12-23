@@ -18,7 +18,7 @@ public:
             }
         }
         ans = n;
-        for (auto x : um)
+        for (const auto& x : um)
         {
             ans = min(ans, x.second);
         }
