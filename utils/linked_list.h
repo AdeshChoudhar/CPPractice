@@ -1,3 +1,8 @@
+#pragma once
+
+#include <utility>
+#include <vector>
+
 using namespace std;
 
 // LinkedListNode
@@ -11,7 +16,7 @@ class LinkedListNode {
     LinkedListNode<T>* next;
 
     // Explicit parameterized constructor
-    explicit LinkedListNode(T data) : data(data), next(nullptr) {}
+    explicit LinkedListNode(T data) : data(move(data)), next(nullptr) {}
 };
 
 // LinkedList
@@ -19,27 +24,17 @@ template <typename T>
 class LinkedList {
   public:
     // Head pointer of the linked list
-    LinkedListNode<T>* head;
+    LinkedListNode<T>* head = nullptr;
 
     // Default constructor
-    LinkedList() : head(nullptr) {}
+    LinkedList() = default;
 
     // Explicit parameterized constructor
-    explicit LinkedList(const vector<T>& vec) : head(nullptr) {
-      if (vec.empty()) {
-        return;
-      }
-
-      LinkedListNode<T>* curr = nullptr;
-
-      for (const auto& x : vec) {
-        if (curr == nullptr) {
-          this->head = new LinkedListNode<T>(x);
-          curr = this->head;
-        } else {
-          curr->next = new LinkedListNode<T>(x);
-          curr = curr->next;
-        }
+    explicit LinkedList(const vector<T>& vec) : LinkedList() {
+      LinkedListNode<T>** curr = &head;
+      for (const auto& ele : vec) {
+        *curr = new LinkedListNode<T>(ele);
+        curr = &(*curr)->next;
       }
     }
 
@@ -69,11 +64,8 @@ class LinkedList {
   private:
     // Helper function to clear the linked list
     void clear() {
-      LinkedListNode<T>* next;
       while (this->head != nullptr) {
-        next = this->head->next;
-        delete this->head;
-        this->head = next;
+        delete exchange(head, head->next);
       }
     }
 };

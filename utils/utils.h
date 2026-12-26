@@ -1,3 +1,5 @@
+#pragma once
+
 #include <bits/stdc++.h>
 
 #include "linked_list.h"
@@ -6,58 +8,40 @@ using namespace std;
 
 // Function to print a vector of any type T
 template <typename T>
-void printVector(vector<T>& vec, string str = "") {
-  if (!str.empty()) {
-    cout << str;
+void printVector(const vector<T>& vec, const string& str = "") {
+  cout << str << "{";
+
+  const char* sep = " ";
+  for (const auto& ele : vec) {
+    cout << sep << ele;
+    sep = ", ";
   }
 
-  cout << "{ ";
-
-  if (vec.empty()) {
-    cout << "}" << endl;
-    return;
-  }
-
-  cout << vec.front();
-
-  for (int i = 1, n = vec.size(); i < n; i++) {
-    cout << ", " << vec[i];
-  }
-
-  cout << " }" << endl;
+  cout << (vec.empty() ? "}" : " }") << endl;
 }
 
 // Function to print a matrix of any type T
 template <typename T>
-void printMatrix(vector<vector<T>>& mat, string str = "") {
-  if (!str.empty()) {
-    cout << str;
+void printMatrix(const vector<vector<T>>& mat, const string& str = "") {
+  cout << str << "{" << endl;
+
+  const string ind(str.length(), ' ');
+  const string rind = ind + "  ";
+
+  for (const auto& row : mat) {
+    printVector(row, rind);
   }
 
-  cout << "{" << endl;
-
-  int len = str.length();
-  string spaces(len, ' ');
-
-  for (int i = 0, n = mat.size(); i < n; i++) {
-    printVector<T>(mat[i], spaces + "  ");
-  }
-
-  cout << spaces << "}" << endl;
+  cout << ind << "}" << endl;
 }
 
 // Function to print a linked list of any type T
 template <typename T>
-void printLinkedList(LinkedList<T>& ll, string str = "") {
-  if (!str.empty()) {
-    cout << str;
-  }
+void printLinkedList(const LinkedList<T>& ll, const string& str = "") {
+  cout << str;
 
-  LinkedListNode<T>* curr = ll.head;
-
-  while (curr != nullptr) {
-    cout << "|" << curr->data << "|->";
-    curr = curr->next;
+  for (const auto* curr = ll.head; curr != nullptr; curr = curr->next) {
+    cout << '|' << curr->data << "|->";
   }
 
   cout << "|null|" << endl;
