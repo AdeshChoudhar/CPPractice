@@ -11,16 +11,14 @@ void solve(LinkedListNode<int>* head) {
   LinkedListNode<int>* curr1 = head;
 
   while (curr1 != nullptr) {
-    LinkedListNode<int>* curr2 = curr1->next;
-    LinkedListNode<int>* prev = curr1;
+    LinkedListNode<int>** curr2 = &curr1->next;
 
-    while (curr2 != nullptr) {
-      if (curr2->data == curr1->data) {
-        delete exchange(prev->next, curr2->next);
-        curr2 = prev;
+    while (*curr2 != nullptr) {
+      if ((*curr2)->data == curr1->data) {
+        delete exchange(*curr2, (*curr2)->next);
+      } else {
+        curr2 = &(*curr2)->next;
       }
-
-      prev = exchange(curr2, curr2->next);
     }
 
     curr1 = curr1->next;

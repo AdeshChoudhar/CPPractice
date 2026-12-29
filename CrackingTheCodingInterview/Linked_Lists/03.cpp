@@ -11,18 +11,13 @@ void solve(LinkedList<char>& ll, LinkedListNode<char>* node) {
     return;
   }
 
-  LinkedListNode<char>* curr = ll.head;
-  LinkedListNode<char>* prev = nullptr;
+  LinkedListNode<char>** curr = &ll.head;
 
-  while (curr->data != node->data) {
-    prev = exchange(curr, curr->next);
+  while ((*curr)->data != node->data) {
+    curr = &(*curr)->next;
   }
 
-  if (prev == nullptr) {
-    delete exchange(ll.head, curr->next);
-  } else {
-    delete exchange(prev->next, curr->next);
-  }
+  delete exchange(*curr, (*curr)->next);
 }
 
 int main() {
