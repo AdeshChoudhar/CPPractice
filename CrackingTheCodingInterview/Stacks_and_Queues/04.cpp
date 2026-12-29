@@ -19,7 +19,7 @@ class MyQueue {
 
     void pop() {
       if (this->s2.empty()) {
-        update();
+        this->update();
       }
 
       this->s2.pop();
@@ -29,7 +29,7 @@ class MyQueue {
       T res;
 
       if (this->s2.empty()) {
-        update();
+        this->update();
       }
 
       if (this->s2.empty()) {

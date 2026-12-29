@@ -31,7 +31,7 @@ class LinkedList {
 
     // Explicit parameterized constructor
     explicit LinkedList(const vector<T>& vec) : LinkedList() {
-      LinkedListNode<T>** curr = &head;
+      LinkedListNode<T>** curr = &(this->head);
       for (const auto& ele : vec) {
         *curr = new LinkedListNode<T>(ele);
         curr = &(*curr)->next;
@@ -50,22 +50,22 @@ class LinkedList {
     // Allow move assignment
     LinkedList& operator=(LinkedList&& ll) noexcept {
       if (this != &ll) {
-        clear();
-        head = exchange(ll.head, nullptr);
+        this->clear();
+        this->head = exchange(ll.head, nullptr);
       }
       return *this;
     }
 
     // Destructor
     ~LinkedList() {
-      clear();
+      this->clear();
     }
 
   private:
     // Helper function to clear the linked list
     void clear() {
       while (this->head != nullptr) {
-        delete exchange(head, head->next);
+        delete exchange(this->head, this->head->next);
       }
     }
 };

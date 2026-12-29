@@ -17,13 +17,11 @@ class MinStack {
     void push(T data) {
       LinkedListNode<T>* node = new LinkedListNode(data);
 
-      node->next = this->ll.head;
-      this->ll.head = node;
+      node->next = exchange(this->ll.head, node);
 
       if ((this->mn.head == nullptr) || (this->mn.head->data >= data)) {
         LinkedListNode<T>* mnode = new LinkedListNode(data);
-        mnode->next = this->mn.head;
-        this->mn.head = mnode;
+        mnode->next = exchange(this->mn.head, mnode);
       }
     }
 
@@ -33,16 +31,10 @@ class MinStack {
       }
 
       if (this->ll.head->data == this->mn.head->data) {
-        LinkedListNode<int>* mnode = this->mn.head;
-        this->mn.head = this->mn.head->next;
-        mnode->next = nullptr;
-        delete mnode;
+        delete exchange(this->mn.head, this->mn.head->next);
       }
 
-      LinkedListNode<int>* node = this->ll.head;
-      this->ll.head = this->ll.head->next;
-      node->next = nullptr;
-      delete node;
+      delete exchange(this->ll.head, this->ll.head->next);
     }
 
     optional<T> top() {
@@ -71,7 +63,7 @@ class MinStack {
 
     ~MinStack() {
       while (this->ll.head != nullptr) {
-        pop();
+        this->pop();
       }
     }
 };

@@ -39,8 +39,8 @@ class kStacks {
 
       kNode* head = this->arr[i];
       kNode* node = new kNode(x);
-      node->next = head->next;
-      head->next = node;
+
+      node->next = exchange(head->next, node);
 
       this->cap += 1;
     }
@@ -59,9 +59,7 @@ class kStacks {
         return res;
       }
 
-      kNode* node = head->next;
-      head->next = node->next;
-      node->next = nullptr;
+      kNode* node = exchange(head->next, head->next->next);
 
       res = node->data;
 
@@ -77,9 +75,7 @@ class kStacks {
       for (int i = 0; i < this->kth; i++) {
         kNode* curr = this->arr[i];
         while (curr != nullptr) {
-          kNode* next = curr->next;
-          delete curr;
-          curr = next;
+          delete exchange(curr, curr->next);
         }
       }
     }

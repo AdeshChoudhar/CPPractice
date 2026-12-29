@@ -89,13 +89,10 @@ class AnimalShelterQueue {
 
       res = "Cat#" + to_string(this->cats.head->data) + " is adopted.";
 
-      LinkedListNode<int>* cnode = this->cats.head;
-      this->cats.head = this->cats.head->next;
-      cnode->next = nullptr;
-      delete cnode;
+      delete exchange(this->cats.head, this->cats.head->next);
 
       if (this->cats.head == nullptr) {
-        catsTail = nullptr;
+        this->catsTail = nullptr;
       }
 
       return res;
@@ -110,10 +107,7 @@ class AnimalShelterQueue {
 
       res = "Dog#" + to_string(this->dogs.head->data) + " is adopted.";
 
-      LinkedListNode<int>* dnode = this->dogs.head;
-      this->dogs.head = this->dogs.head->next;
-      dnode->next = nullptr;
-      delete dnode;
+      delete exchange(this->dogs.head, this->dogs.head->next);
 
       if (this->dogs.head == nullptr) {
         this->dogsTail = nullptr;

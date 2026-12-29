@@ -15,18 +15,14 @@ void solve(LinkedList<char>& ll, LinkedListNode<char>* node) {
   LinkedListNode<char>* prev = nullptr;
 
   while (curr->data != node->data) {
-    prev = curr;
-    curr = curr->next;
+    prev = exchange(curr, curr->next);
   }
 
   if (prev == nullptr) {
-    ll.head = curr->next;
+    delete exchange(ll.head, curr->next);
   } else {
-    prev->next = curr->next;
+    delete exchange(prev->next, curr->next);
   }
-
-  curr->next = nullptr;
-  delete curr;
 }
 
 int main() {

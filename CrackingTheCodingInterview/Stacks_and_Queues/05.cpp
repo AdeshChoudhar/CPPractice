@@ -36,8 +36,8 @@ class MyStack {
       this->stk.push(data);
 
       while (!this->tmp.empty()) {
-        this->stk.push(tmp.top());
-        tmp.pop();
+        this->stk.push(this->tmp.top());
+        this->tmp.pop();
       }
     }
 
@@ -80,9 +80,9 @@ class MyStack {
 
         this->stk.push(mxm);
 
-        while (!tmp.empty()) {
-          this->stk.push(tmp.top());
-          tmp.pop();
+        while (!this->tmp.empty()) {
+          this->stk.push(this->tmp.top());
+          this->tmp.pop();
         }
       }
     }

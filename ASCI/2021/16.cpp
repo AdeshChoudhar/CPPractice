@@ -10,28 +10,28 @@ class SegmentTree {
 
   public:
     SegmentTree(int n) {
-      seg.resize(4 * n + 1);
+      this->seg.resize(4 * n + 1);
     }
 
     void build(int idx, vector<int>& arr, int low, int hih) {
       if (low == hih) {
-        seg[idx] = arr[low];
+        this->seg[idx] = arr[low];
         return;
       }
 
       int mid = low + (hih - low) / 2;
 
-      build(2 * idx + 1, arr, low, mid);
-      build(2 * idx + 2, arr, mid + 1, hih);
+      this->build(2 * idx + 1, arr, low, mid);
+      this->build(2 * idx + 2, arr, mid + 1, hih);
 
-      seg[idx] = seg[2 * idx + 1] + seg[2 * idx + 2];
+      this->seg[idx] = this->seg[2 * idx + 1] + this->seg[2 * idx + 2];
     }
 
     int query(int idx, int low, int hih, int l, int r) {
       int res = 0;
 
       if ((l <= low) && (hih <= r)) {
-        res = seg[idx];
+        res = this->seg[idx];
         return res;
       }
 
@@ -40,8 +40,8 @@ class SegmentTree {
       }
 
       int mid = low + (hih - low) / 2;
-      int left = query(2 * idx + 1, low, mid, l, r);
-      int right = query(2 * idx + 2, mid + 1, hih, l, r);
+      int left = this->query(2 * idx + 1, low, mid, l, r);
+      int right = this->query(2 * idx + 2, mid + 1, hih, l, r);
 
       res = left + right;
 
@@ -50,19 +50,19 @@ class SegmentTree {
 
     void update(int idx, int low, int hih, int cur, int val) {
       if (low == hih) {
-        seg[idx] += val;
+        this->seg[idx] += val;
         return;
       }
 
       int mid = low + (hih - low) / 2;
 
       if (cur <= mid) {
-        update(2 * idx + 1, low, mid, cur, val);
+        this->update(2 * idx + 1, low, mid, cur, val);
       } else {
-        update(2 * idx + 2, mid + 1, hih, cur, val);
+        this->update(2 * idx + 2, mid + 1, hih, cur, val);
       }
 
-      seg[idx] = seg[2 * idx + 1] + seg[2 * idx + 2];
+      this->seg[idx] = this->seg[2 * idx + 1] + this->seg[2 * idx + 2];
     }
 };
 
